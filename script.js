@@ -234,7 +234,7 @@ async function triggerTypingEffect() {
 
   await typeLine(
     sectionTextP2,
-    "A Computer Science and Digital Arts & Media Design Student",
+    "Computer vision and robotics, Penn State",
     SPEED.heroP2Seconds,
     false,
     true  // single-line typing width in ch
