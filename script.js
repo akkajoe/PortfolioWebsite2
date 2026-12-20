@@ -1,5 +1,4 @@
 const SPEED = {
-  asciiLineDelay: 45,  // ms per line
   heroP1Seconds: 1.0,
   heroTitleSeconds: 1.0,
   heroP2Seconds: 1.2,
@@ -97,21 +96,6 @@ function safeHideHeroTextInitially() {
   });
 }
 
-function typeEffect(content, element, delay = 100, done = null) {
-  if (!element) { if (done) done(); return; }
-  const lines = String(content).split('\n');
-  let i = 0;
-  const timer = setInterval(() => {
-    if (i < lines.length) {
-      element.textContent += lines[i] + '\n';
-      i++;
-    } else {
-      clearInterval(timer);
-      if (done) done();
-    }
-  }, delay);
-}
-
 function typeLine(element, text, seconds, hideCursorAfter = false, singleLine = false) {
   return new Promise((resolve) => {
     if (!element) return resolve();
@@ -154,73 +138,80 @@ function typeLine(element, text, seconds, hideCursorAfter = false, singleLine = 
 }
 
 
-function makeAsciiDrippy(preEl, { baseLines = 3, tailWindow = 24, maxWrapPct = 0.33 } = {}){
-  if (!preEl) return;
-  if (window.innerWidth <= 600) return;  // phone-only disable
+function matrixReveal(canvas, text, onReveal) {
+  const rows = text.replace(/\r/g, '').split('\n');
+  const H = rows.length;
+  const W = Math.max(...rows.map(r => r.length));
+  const glyphs = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ0123456789';
+  const randGlyph = () => glyphs[Math.floor(Math.random() * glyphs.length)];
+  const ctx = canvas.getContext('2d');
+  let cw, rh;
 
-  const raw   = preEl.textContent.replace(/\r/g,'');
-  const lines = raw.split('\n');
-  const N     = lines.length;
-  if (!N) return;
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    const width = canvas.clientWidth;
+    cw = width / W;
+    rh = cw * 2.1;
+    canvas.style.height = `${rh * H}px`;
+    canvas.width = width * dpr;
+    canvas.height = rh * H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.font = `bold ${rh * 0.95}px "VT323", monospace`;
+    ctx.textBaseline = 'top';
+  }
+  resize();
+  window.addEventListener('resize', resize);
 
-  const keepUntil = Math.max(0, N - (baseLines + tailWindow));
-  preEl.innerHTML = '';
+  const cols = Array.from({ length: W }, () => ({
+    delay: Math.random() * 900,
+    speed: 0.035 + Math.random() * 0.03
+  }));
+  const trail = 6;
+  let start = null, revealed = false, rain = [];
 
-  const rnd = (min, max) => (min + Math.random() * (max - min));
+  function draw(now) {
+    if (start === null) start = now;
+    const t = now - start;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let finished = true;
 
-  if (keepUntil > 0) preEl.append(document.createTextNode(lines.slice(0, keepUntil).join('\n') + '\n'));
-
-  for (let li = keepUntil; li < N; li++) {
-    const line = lines[li] ?? '';
-    const frag = document.createDocumentFragment();
-
-    const tailPos = (li - keepUntil) / (baseLines + tailWindow - 1 || 1);
-    const pWrap = (li >= N - baseLines) ? 1 : (maxWrapPct * Math.pow(tailPos, 1.4));
-
-    for (let i = 0; i < line.length; i++) {
-      const ch = line[i] === ' ' ? '\u00A0' : line[i];
-
-      if (Math.random() < pWrap) {
-        const s = document.createElement('span');
-        s.className = 'drip-char';
-
-        const dy    = (140 + Math.random()*180).toFixed(1) + 'px';
-        const dx    = (-40 + Math.random()*80).toFixed(1)  + 'px';
-        const dx1   = (-22 + Math.random()*44).toFixed(1)  + 'px';
-        const dx2   = (-30 + Math.random()*60).toFixed(1)  + 'px';
-        const rot1  = (-7  + Math.random()*14).toFixed(2)  + 'deg';
-        const rot2  = (-10 + Math.random()*20).toFixed(2)  + 'deg';
-        const rot3  = (-14 + Math.random()*28).toFixed(2)  + 'deg';
-        const scale = (0.90 + Math.random()*0.17).toFixed(2);
-        const dur   = (2.0  + Math.random()*1.8).toFixed(2) + 's';
-        const delay = (-Math.random()*2.6).toFixed(2) + 's';
-
-        const fadeDelay = (0.2 + Math.random()*0.65) * parseFloat(dur);
-        const fadeDur   = (0.6 + Math.random()*0.6);
-
-        s.style.setProperty('--dy', dy);
-        s.style.setProperty('--dx', dx);
-        s.style.setProperty('--dx1', dx1);
-        s.style.setProperty('--dx2', dx2);
-        s.style.setProperty('--rot1', rot1);
-        s.style.setProperty('--rot2', rot2);
-        s.style.setProperty('--rot3', rot3);
-        s.style.setProperty('--scale', scale);
-        s.style.setProperty('--dur', dur);
-        s.style.setProperty('--delay', delay);
-        s.style.setProperty('--fadeDelay', fadeDelay.toFixed(2) + 's');
-        s.style.setProperty('--fadeDur',   fadeDur.toFixed(2)   + 's');
-
-        s.textContent = ch;
-        frag.appendChild(s);
-      } else {
-        frag.appendChild(document.createTextNode(ch));
+    for (let x = 0; x < W; x++) {
+      const head = (t - cols[x].delay) * cols[x].speed;
+      if (head < H + trail) finished = false;
+      for (let y = 0; y < H; y++) {
+        const ch = rows[y][x];
+        if (!ch || ch === ' ' || y > head) continue;
+        const dist = head - y;
+        if (dist < 1) {
+          ctx.fillStyle = '#eaffea';
+          ctx.fillText(randGlyph(), x * cw, y * rh);
+        } else if (dist < trail) {
+          ctx.fillStyle = `rgba(0,255,65,${1 - dist / trail * 0.5})`;
+          ctx.fillText(randGlyph(), x * cw, y * rh);
+        } else {
+          const lit = rain.some(r => r.x === x && Math.abs(r.y - y) < 3);
+          ctx.fillStyle = lit ? '#b8ffc8' : '#00ff41';
+          ctx.fillText(ch, x * cw, y * rh);
+        }
       }
     }
 
-    preEl.appendChild(frag);
-    if (li < N - 1) preEl.appendChild(document.createTextNode('\n'));
+    if (finished && !revealed) {
+      revealed = true;
+      if (onReveal) onReveal();
+    }
+    if (revealed) {
+      if (Math.random() < 0.04) rain.push({ x: Math.floor(Math.random() * W), y: 0 });
+      rain.forEach(r => { r.y += 0.6; });
+      rain = rain.filter(r => r.y < H + 3);
+    }
+    requestAnimationFrame(draw);
   }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    cols.forEach(c => { c.delay = -1e6; });
+  }
+  requestAnimationFrame(draw);
 }
 
 const pause = (ms) => new Promise(res => setTimeout(res, ms));
@@ -354,11 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fetch('ascii_art_refined.txt')
       .then(res => res.ok ? res.text() : Promise.reject('Failed to load ASCII'))
       .then(text => {
-        asciiArtElement.textContent = '';
-        typeEffect(text, asciiArtElement, SPEED.asciiLineDelay, () => {
-          makeAsciiDrippy(asciiArtElement, { baseLines: 4, tailWindow: 24, maxWrapPct: 0.33 });
-          triggerTypingEffect();
-        });
+        matrixReveal(asciiArtElement, text, triggerTypingEffect);
       })
       .catch(() => {
         // Fallback if file missing

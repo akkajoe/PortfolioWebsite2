@@ -89,44 +89,14 @@ section{
 }
 
 .ascii-wrap{
-  max-width: clamp(360px, 36vw, 560px);
+  max-width: clamp(380px, 40vw, 620px);
   overflow:hidden;
 }
 
 .ascii-art{
-  white-space: pre;
-  font-family:"Courier New", monospace;
-  font-size: clamp(2px, 0.7vw, 7px);
-  line-height: 1.5;
-  letter-spacing: 0.3px;
-  color: var(--accent);
-  text-shadow: 0 0 6px var(--accent-weak);
-  opacity: 0.95;
-  --fade-edge: 12%;
-  -webkit-mask-image: linear-gradient(to right, black calc(100% - var(--fade-edge)), transparent 100%);
-          mask-image: linear-gradient(to right, black calc(100% - var(--fade-edge)), transparent 100%);
-}
-.ascii-art.vt323{ font-family:"VT323", monospace; line-height:0.80; }
-
-.ascii-art .drip-char{
-  display:inline-block;
-  will-change: transform, opacity, filter;
-  transform-origin: 50% 0%;
-  animation:
-    ascii-drip-curve var(--dur, 2.6s) cubic-bezier(.22,.85,.25,1) var(--delay, 0s) infinite,
-    ascii-fadeout     var(--fadeDur, 1.8s) linear var(--fadeDelay, 0s) infinite;
-  pointer-events:none;
-}
-@keyframes ascii-drip-curve{
-  0%   { transform: translate(0,0) rotate(0deg) scale(1); filter:none; }
-  35%  { transform: translate(var(--dx1, 0px), calc(var(--dy, 140px) * .35)) rotate(var(--rot1, 0deg)) scale(1.00); }
-  70%  { transform: translate(var(--dx2, 0px), calc(var(--dy, 140px) * .70)) rotate(var(--rot2, 2deg)) scale(1.02); }
-  100% { transform: translate(var(--dx,  0px), var(--dy, 140px)) rotate(var(--rot3, -2deg)) scale(var(--scale, .98)); filter: blur(.6px); }
-}
-@keyframes ascii-fadeout{
-  0%   { opacity: 1; }
-  80%  { opacity: 1; }
-  100% { opacity:  0; }
+  display:block;
+  width:clamp(380px, 40vw, 620px);
+  filter:drop-shadow(0 0 4px rgba(0,255,65,.35));
 }
 
 .section__text{
@@ -254,6 +224,37 @@ footer p{ text-align:center; }
 }
 #video-lightbox .vlb-close:focus{ outline:2px solid #fff; outline-offset:2px; }
 
+/* Larger type and tighter spacing */
+#profile{ min-height:72vh; }
+.section__text__p1 span,.title span{ font-size:2.8rem; }
+.section__text__p2 span{ font-size:2.2rem; color:var(--accent); }
+section{ margin-bottom:4rem; }
+#about{ min-height:auto; }
+#about .title,#research .title,#projects .title,#contact .title{ font-size:4.5rem; }
+.section__text__p1{ font-size:2rem; color:#bbb; }
+#about .details-container h3{ font-size:2.2rem; margin-bottom:.5rem; }
+#about .details-container p{ font-size:1.7rem; line-height:1.25; margin-bottom:.4rem; }
+#about-typing .about-line{ font-size:2.1rem; }
+.experience-sub-title{ font-size:2.1rem; }
+.work-meta{ font-size:1.5rem; }
+.work-text{ font-size:1.7rem; line-height:1.2; }
+.btn{ font-size:1.7rem; }
+#contact{ height:auto; padding:4rem 0; }
+footer{ height:auto; padding:2rem 0; }
+
+/* Terminal look */
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:2000;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+}
+.title{ color:var(--accent); text-shadow:0 0 12px rgba(0,255,65,.55); }
+section:not(#profile) > .section__text__p1::before{ content:"> "; color:var(--accent); }
+#research .details-container{ text-align:left; border-left:4px solid var(--accent); }
+#research .experience-sub-title::before{ content:"$ "; color:var(--accent); }
+#research .experience-grid{ counter-reset:card; }
+#research .work-meta::before{ counter-increment:card; content:"[0" counter(card) "] "; color:#7dff9c; }
+.btn:hover{ box-shadow:0 0 14px var(--accent); }
+
 @media (max-width: 600px){
 
   #desktop-nav{ display:none; }
@@ -273,27 +274,15 @@ footer p{ text-align:center; }
     padding:1.25rem 0 0;
   }
 
-  .ascii-wrap{ max-width:100%; overflow:auto; }
-  .ascii-art{
-    font-size: 7px;
-    line-height: 1.05;
-    letter-spacing: 0.2px;
-    -webkit-mask-image: none;
-            mask-image: none;   /* prevent right-edge clipping */
-  }
-  /* Disable drip animation on phones  */
-  .ascii-art .drip-char{
-    animation: none !important;
-    transform: none !important;
-    filter: none !important;
-  }
+  .ascii-art{ width:100%; }
 
   #profile > *{ min-width:0; }
 
   .section__text__p1 span,
   .title span{
-    font-size:2rem;
+    font-size:2.2rem;
   }
+  #about .title,#research .title,#projects .title,#contact .title{ font-size:3.2rem; }
   .section__text__p2 span{
     font-size:1.3rem;
   }
