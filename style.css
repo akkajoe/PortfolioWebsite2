@@ -227,7 +227,7 @@ footer p{ text-align:center; }
 /* Larger type and tighter spacing */
 #profile{ min-height:72vh; }
 .section__text__p1 span,.title span{ font-size:2.8rem; }
-.section__text__p2 span{ font-size:2.2rem; color:var(--accent); }
+.section__text__p2 span{ font-size:clamp(1.6rem, 2vw, 2.2rem); color:var(--accent); }
 section{ margin-bottom:4rem; }
 #about{ min-height:auto; }
 #about .title,#research .title,#projects .title,#contact .title{ font-size:4.5rem; }

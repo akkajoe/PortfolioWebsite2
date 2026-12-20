@@ -167,6 +167,11 @@ function matrixReveal(canvas, text, onReveal) {
     speed: 0.035 + Math.random() * 0.03
   }));
   const trail = 6;
+  const fadeRows = 14;
+  const keep = rows.map((r, y) => {
+    const depth = Math.max(0, y - (H - fadeRows)) / fadeRows;
+    return Array.from({ length: W }, () => Math.random() > depth * depth * 1.1 ? 1 - depth * 0.8 : 0);
+  });
   let start = null, revealed = false, rain = [];
 
   function draw(now) {
@@ -180,7 +185,9 @@ function matrixReveal(canvas, text, onReveal) {
       if (head < H + trail) finished = false;
       for (let y = 0; y < H; y++) {
         const ch = rows[y][x];
-        if (!ch || ch === ' ' || y > head) continue;
+        const alpha = keep[y][x];
+        if (!ch || ch === ' ' || y > head || !alpha) continue;
+        ctx.globalAlpha = alpha;
         const dist = head - y;
         if (dist < 1) {
           ctx.fillStyle = '#eaffea';
@@ -196,6 +203,7 @@ function matrixReveal(canvas, text, onReveal) {
       }
     }
 
+    ctx.globalAlpha = 1;
     if (finished && !revealed) {
       revealed = true;
       if (onReveal) onReveal();
