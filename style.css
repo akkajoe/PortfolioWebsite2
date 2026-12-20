@@ -75,8 +75,7 @@ nav .logo{ flex-shrink:0; font-size:3rem; color:var(--text); }
 .hamburger-icon.open span:last-child{ transform:rotate(-45deg) translate(6px,-6px); }
 
 section{
-  padding-top:4vh; height:96vh; margin:0 10rem;
-  box-sizing:border-box; min-height:fit-content;
+  max-width:1200px; margin:0 auto; padding:6rem 2rem 0;
 }
 
 #profile{
@@ -225,16 +224,20 @@ footer p{ text-align:center; }
 #video-lightbox .vlb-close:focus{ outline:2px solid #fff; outline-offset:2px; }
 
 /* Larger type and tighter spacing */
-#profile{ min-height:72vh; }
+#profile{ min-height:calc(88vh - var(--header-h)); padding-top:0; justify-content:center; }
 .section__text__p1 span,.title span{ font-size:2.8rem; }
 .section__text__p2 span{ font-size:clamp(1.6rem, 2vw, 2.2rem); color:var(--accent); }
-section{ margin-bottom:4rem; }
 #about{ min-height:auto; }
 #about .title,#research .title,#projects .title,#contact .title{ font-size:4.5rem; }
 .section__text__p1{ font-size:2rem; color:#bbb; }
-#about .details-container h3{ font-size:2.2rem; margin-bottom:.5rem; }
-#about .details-container p{ font-size:1.7rem; line-height:1.25; margin-bottom:.4rem; }
-#about-typing .about-line{ font-size:2.1rem; }
+#about .details-container{ text-align:left; align-self:flex-start; }
+#about .details-container h3{ font-size:2.2rem; color:var(--accent); margin-bottom:1.25rem; }
+.entry{ margin-bottom:1.1rem; }
+.entry-role{ font-size:1.75rem; color:#fff; line-height:1.15; }
+.entry-org{ display:flex; justify-content:space-between; gap:1rem; font-size:1.35rem; color:#9a9a9a; }
+.entry-date{ color:var(--accent); white-space:nowrap; }
+#about-typing{ max-width:60ch; margin:0 auto; }
+#about-typing .about-line{ font-size:2rem; color:#cfcfcf; }
 .experience-sub-title{ font-size:2.1rem; }
 .work-meta{ font-size:1.5rem; }
 .work-text{ font-size:1.7rem; line-height:1.2; }
@@ -260,18 +263,13 @@ section:not(#profile) > .section__text__p1::before{ content:"> "; color:var(--ac
   #desktop-nav{ display:none; }
   #hamburger-nav{ display:flex; }
 
-  section{
-    margin:0 1rem;
-    height:auto;
-    min-height:unset;
-    padding-top:2rem;
-  }
+  section{ padding:3rem 1rem 0; }
 
   #profile{
     grid-template-columns:1fr;
     gap:22px;
     min-height:unset;
-    padding:1.25rem 0 0;
+    padding:1.25rem 1rem 0;
   }
 
   .ascii-art{ width:100%; }
