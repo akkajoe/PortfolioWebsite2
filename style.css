@@ -75,7 +75,7 @@ nav .logo{ flex-shrink:0; font-size:3rem; color:var(--text); }
 .hamburger-icon.open span:last-child{ transform:rotate(-45deg) translate(6px,-6px); }
 
 section{
-  max-width:1200px; margin:0 auto; padding:6rem 2rem 0;
+  max-width:1200px; margin:0 auto; padding:8rem 2rem 0;
 }
 
 #profile{
@@ -140,7 +140,7 @@ section{
 .cursor-hidden{ animation:none; background:transparent; }
 @keyframes blink{ 50%{ background:transparent; } }
 
-#research{ padding:2rem 1rem; text-align:center; }
+#research{ text-align:center; }
 .work-meta{ color:var(--accent); font-size:1.2rem; margin-bottom:.75rem; }
 .work-text{ font-size:1.3rem; margin-bottom:1rem; }
 .experience-details-container{ display:flex; justify-content:center; flex-wrap:wrap; }
@@ -242,7 +242,7 @@ footer p{ text-align:center; }
 .work-meta{ font-size:1.5rem; }
 .work-text{ font-size:1.7rem; line-height:1.2; }
 .btn{ font-size:1.7rem; }
-#contact{ height:auto; padding:4rem 0; }
+#contact{ height:auto; padding-bottom:4rem; }
 footer{ height:auto; padding:2rem 0; }
 
 /* Terminal look */

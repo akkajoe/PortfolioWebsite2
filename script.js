@@ -196,9 +196,15 @@ function matrixReveal(canvas, text, onReveal) {
           ctx.fillStyle = `rgba(0,255,65,${1 - dist / trail * 0.5})`;
           ctx.fillText(randGlyph(), x * cw, y * rh);
         } else {
-          const lit = rain.some(r => r.x === x && Math.abs(r.y - y) < 3);
-          ctx.fillStyle = lit ? '#b8ffc8' : '#00ff41';
-          ctx.fillText(ch, x * cw, y * rh);
+          const drop = rain.find(r => r.x === x && r.y >= y && r.y - y < trail);
+          if (drop) {
+            const d = drop.y - y;
+            ctx.fillStyle = d < 1 ? '#eaffea' : `rgba(0,255,65,${1 - d / trail * 0.5})`;
+            ctx.fillText(randGlyph(), x * cw, y * rh);
+          } else {
+            ctx.fillStyle = '#00ff41';
+            ctx.fillText(ch, x * cw, y * rh);
+          }
         }
       }
     }
@@ -209,9 +215,11 @@ function matrixReveal(canvas, text, onReveal) {
       if (onReveal) onReveal();
     }
     if (revealed) {
-      if (Math.random() < 0.04) rain.push({ x: Math.floor(Math.random() * W), y: 0 });
-      rain.forEach(r => { r.y += 0.6; });
-      rain = rain.filter(r => r.y < H + 3);
+      if (rain.length < W * 0.12 && Math.random() < 0.3) {
+        rain.push({ x: Math.floor(Math.random() * W), y: 0, speed: 0.4 + Math.random() * 0.4 });
+      }
+      rain.forEach(r => { r.y += r.speed; });
+      rain = rain.filter(r => r.y < H + trail);
     }
     requestAnimationFrame(draw);
   }
