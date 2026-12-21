@@ -172,17 +172,15 @@ function matrixReveal(canvas, text, onReveal) {
     const depth = Math.max(0, y - (H - fadeRows)) / fadeRows;
     return Array.from({ length: W }, () => Math.random() > depth * depth * 1.1 ? 1 - depth * 0.8 : 0);
   });
-  let start = null, revealed = false, rain = [];
+  let start = null, typingStarted = false, rain = [];
+  const done = x => start !== null && (performance.now() - start - cols[x].delay) * cols[x].speed > H + trail;
 
   function draw(now) {
     if (start === null) start = now;
     const t = now - start;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    let finished = true;
-
     for (let x = 0; x < W; x++) {
       const head = (t - cols[x].delay) * cols[x].speed;
-      if (head < H + trail) finished = false;
       for (let y = 0; y < H; y++) {
         const ch = rows[y][x];
         const alpha = keep[y][x];
@@ -210,17 +208,18 @@ function matrixReveal(canvas, text, onReveal) {
     }
 
     ctx.globalAlpha = 1;
-    if (finished && !revealed) {
-      revealed = true;
+    if (!typingStarted && t > 700) {
+      typingStarted = true;
       if (onReveal) onReveal();
     }
-    if (revealed) {
-      if (rain.length < W * 0.12 && Math.random() < 0.3) {
-        rain.push({ x: Math.floor(Math.random() * W), y: 0, speed: 0.4 + Math.random() * 0.4 });
+    for (let i = 0; i < 2; i++) {
+      const x = Math.floor(Math.random() * W);
+      if (rain.length < W * 0.18 && done(x)) {
+        rain.push({ x, y: 0, speed: 0.45 + Math.random() * 0.45 });
       }
-      rain.forEach(r => { r.y += r.speed; });
-      rain = rain.filter(r => r.y < H + trail);
     }
+    rain.forEach(r => { r.y += r.speed; });
+    rain = rain.filter(r => r.y < H + trail);
     requestAnimationFrame(draw);
   }
 
