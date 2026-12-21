@@ -224,7 +224,7 @@ footer p{ text-align:center; }
 #video-lightbox .vlb-close:focus{ outline:2px solid #fff; outline-offset:2px; }
 
 /* Larger type and tighter spacing */
-#profile{ min-height:calc(88vh - var(--header-h)); padding-top:3rem; justify-content:center; }
+#profile{ min-height:calc(88vh - var(--header-h)); padding-top:3rem; grid-template-columns:auto minmax(0, 480px); justify-content:center; gap:clamp(2rem, 5vw, 5rem); }
 .section__text__p1 span,.title span{ font-size:2.8rem; }
 .section__text__p2 span{ font-size:clamp(1.6rem, 2vw, 2.2rem); color:var(--accent); }
 #about{ min-height:auto; }
