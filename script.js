@@ -138,43 +138,27 @@ function typeLine(element, text, seconds, hideCursorAfter = false, singleLine = 
 }
 
 
-function matrixReveal(canvas, text, onReveal) {
-  const rows = text.replace(/\r/g, '').split('\n');
-  const H = rows.length;
-  const W = Math.max(...rows.map(r => r.length));
+function matrixReveal(canvas, data, onReveal) {
+  const { rows, cls, grp, edge } = data;
+  const H = rows.length, W = Math.max(...rows.map(r => r.length));
   const glyphs = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ0123456789';
   const randGlyph = () => glyphs[Math.floor(Math.random() * glyphs.length)];
   const ctx = canvas.getContext('2d');
   let cw, rh;
-
   function resize() {
-    const dpr = window.devicePixelRatio || 1;
-    const width = canvas.clientWidth;
-    cw = width / W;
-    rh = cw * 2.1;
+    const dpr = window.devicePixelRatio || 1, width = canvas.clientWidth;
+    cw = width / W; rh = cw * 2.1;
     canvas.style.height = `${rh * H}px`;
-    canvas.width = width * dpr;
-    canvas.height = rh * H * dpr;
+    canvas.width = width * dpr; canvas.height = rh * H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.font = `bold ${rh * 0.95}px "VT323", monospace`;
-    ctx.textBaseline = 'top';
+    ctx.font = `bold ${rh * 0.95}px "VT323", monospace`; ctx.textBaseline = 'top';
   }
-  resize();
-  window.addEventListener('resize', resize);
-
-  const cols = Array.from({ length: W }, () => ({
-    delay: Math.random() * 900,
-    speed: 0.035 + Math.random() * 0.03
-  }));
-  const trail = 6;
-  const fadeRows = 14;
-  const keep = rows.map((r, y) => {
-    const depth = Math.max(0, y - (H - fadeRows)) / fadeRows;
-    return Array.from({ length: W }, () => Math.random() > depth * depth * 1.1 ? 1 - depth * 0.8 : 0);
-  });
+  resize(); window.addEventListener('resize', resize);
+  const cols = Array.from({ length: W }, () => ({ delay: Math.random() * 900, speed: 0.035 + Math.random() * 0.03 }));
+  const phase = {}; const trail = 6; const fadeRows = 12;
+  const keep = rows.map((r, y) => { const d = Math.max(0, y - (H - fadeRows)) / fadeRows; return Array.from({ length: W }, () => Math.random() > d * d * 1.1 ? 1 - d * 0.8 : 0); });
   let start = null, typingStarted = false, rain = [];
-  const done = x => start !== null && (performance.now() - start - cols[x].delay) * cols[x].speed > H + trail;
-
+  const petalGlyphs = '*+x';
   function draw(now) {
     if (start === null) start = now;
     const t = now - start;
@@ -182,47 +166,38 @@ function matrixReveal(canvas, text, onReveal) {
     for (let x = 0; x < W; x++) {
       const head = (t - cols[x].delay) * cols[x].speed;
       for (let y = 0; y < H; y++) {
-        const ch = rows[y][x];
-        const alpha = keep[y][x];
-        if (!ch || ch === ' ' || y > head || !alpha) continue;
-        ctx.globalAlpha = alpha;
+        const ch = rows[y][x], k = cls[y][x];
+        if (!ch || ch === ' ' || y > head) continue;
         const dist = head - y;
-        if (dist < 1) {
-          ctx.fillStyle = '#eaffea';
-          ctx.fillText(randGlyph(), x * cw, y * rh);
-        } else if (dist < trail) {
-          ctx.fillStyle = `rgba(0,255,65,${1 - dist / trail * 0.5})`;
-          ctx.fillText(randGlyph(), x * cw, y * rh);
-        } else {
+        if (k === 'p') {
+          const a = keep[y][x]; if (!a) continue; ctx.globalAlpha = a;
           const drop = rain.find(r => r.x === x && r.y >= y && r.y - y < trail);
-          if (drop) {
-            const d = drop.y - y;
+          if (dist < trail || drop) {
+            const d = dist < trail ? dist : drop.y - y;
             ctx.fillStyle = d < 1 ? '#eaffea' : `rgba(0,255,65,${1 - d / trail * 0.5})`;
             ctx.fillText(randGlyph(), x * cw, y * rh);
-          } else {
-            ctx.fillStyle = '#00ff41';
-            ctx.fillText(ch, x * cw, y * rh);
-          }
+          } else { ctx.fillStyle = '#00ff41'; ctx.fillText(ch, x * cw, y * rh); }
+        } else {
+          ctx.globalAlpha = Math.min(1, dist / 4) * (0.35 + 0.65 * edge[y][x]);
+          const g = grp[y][x]; if (!(g in phase)) phase[g] = Math.random() * 6.28;
+          const sway = Math.sin(t / 900 + phase[g]) * cw * 0.9;
+          const bob = Math.sin(t / 1300 + phase[g]) * rh * 0.15;
+          let c = ch;
+          if (k === 'f' && edge[y][x] > 0.45 && Math.random() < 0.02) c = petalGlyphs[Math.floor(Math.random() * 3)];
+          ctx.fillStyle = k === 'f' ? '#ffd400' : '#b34700';
+          ctx.fillText(c, x * cw + sway, y * rh + bob);
         }
       }
     }
-
     ctx.globalAlpha = 1;
-    if (!typingStarted && t > 700) {
-      typingStarted = true;
-      if (onReveal) onReveal();
-    }
+    if (!typingStarted && t > 700) { typingStarted = true; if (onReveal) onReveal(); }
     for (let i = 0; i < 2; i++) {
       const x = Math.floor(Math.random() * W);
-      if (rain.length < W * 0.18 && done(x)) {
-        rain.push({ x, y: 0, speed: 0.45 + Math.random() * 0.45 });
-      }
+      if (rain.length < W * 0.15 && (t - cols[x].delay) * cols[x].speed > H + trail) rain.push({ x, y: 0, speed: 0.45 + Math.random() * 0.45 });
     }
-    rain.forEach(r => { r.y += r.speed; });
-    rain = rain.filter(r => r.y < H + trail);
+    rain.forEach(r => { r.y += r.speed; }); rain = rain.filter(r => r.y < H + trail);
     requestAnimationFrame(draw);
   }
-
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     cols.forEach(c => { c.delay = -1e6; });
   }
@@ -357,10 +332,10 @@ document.addEventListener('DOMContentLoaded', () => {
   safeHideHeroTextInitially();
 
   if (asciiArtElement) {
-    fetch('ascii_art_refined.txt')
-      .then(res => res.ok ? res.text() : Promise.reject('Failed to load ASCII'))
-      .then(text => {
-        matrixReveal(asciiArtElement, text, triggerTypingEffect);
+    fetch('portrait.json')
+      .then(res => res.ok ? res.json() : Promise.reject('Failed to load portrait'))
+      .then(data => {
+        matrixReveal(asciiArtElement, data, triggerTypingEffect);
       })
       .catch(() => {
         // Fallback if file missing
