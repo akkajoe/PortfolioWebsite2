@@ -332,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
   safeHideHeroTextInitially();
 
   if (asciiArtElement) {
-    fetch('portrait.json?v=20261221b')
+    fetch('portrait.json?v=20261221d')
       .then(res => res.ok ? res.json() : Promise.reject('Failed to load portrait'))
       .then(data => {
         matrixReveal(asciiArtElement, data, triggerTypingEffect);
