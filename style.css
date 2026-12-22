@@ -165,8 +165,8 @@ article p{ margin:0; color:#cfcfcf; font-size:.9rem; }
 }
 .SeasonsOfChange-img{ z-index:1; transition:opacity .3s ease, transform .28s ease; }
 .SeasonsOfChange-video{ z-index:0; opacity:0; pointer-events:none; transition:opacity .3s ease, transform .28s ease; }
-.SeasonsOfChange-container:hover .SeasonsOfChange-img{ opacity:0; }
-.SeasonsOfChange-container:hover .SeasonsOfChange-video{ opacity:1; transform:scale(1.02); }
+.SeasonsOfChange-container.is-playing .SeasonsOfChange-img{ opacity:0; }
+.SeasonsOfChange-container.is-playing .SeasonsOfChange-video{ opacity:1; }
 
 #about .details-container,
 #research .details-container,

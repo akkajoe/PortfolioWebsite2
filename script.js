@@ -299,20 +299,32 @@ window.openVideo = function openVideo(src) {
   wrapper.querySelector('.vlb-backdrop').addEventListener('click', close, { capture: true });
 };
 
-/* Inline preview autoplay only when visible */
+/* Card previews: play on hover, or when scrolled into view on touch screens */
 function autoPlayPreviews() {
-  const vids = document.querySelectorAll('.SeasonsOfChange-video');
-  if (!('IntersectionObserver' in window) || vids.length === 0) return;
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      const v = e.target;
-      if (e.isIntersecting) { v.play().catch(()=>{}); }
-      else { v.pause(); v.currentTime = 0; }
-    });
-  }, { threshold: 0.25 });
-
-  vids.forEach(v => io.observe(v));
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  const boxes = document.querySelectorAll('.SeasonsOfChange-container');
+  const start = (box, v) => {
+    const p = v.play();
+    if (p) p.then(() => box.classList.add('is-playing')).catch(() => {});
+  };
+  const stop = (box, v) => {
+    box.classList.remove('is-playing');
+    v.pause();
+    v.currentTime = 0;
+  };
+  boxes.forEach(box => {
+    const v = box.querySelector('video');
+    if (!v) return;
+    if (canHover) {
+      const card = box.closest('.work-card') || box;
+      card.addEventListener('mouseenter', () => start(box, v));
+      card.addEventListener('mouseleave', () => stop(box, v));
+    } else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) start(box, v); else stop(box, v);
+      }, { threshold: 0.6 }).observe(box);
+    }
+  });
 }
 
 
@@ -334,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
   safeHideHeroTextInitially();
 
   if (asciiArtElement) {
-    fetch('portrait.json?v=20261222a')
+    fetch('portrait.json?v=20261223a')
       .then(res => res.ok ? res.json() : Promise.reject('Failed to load portrait'))
       .then(data => {
         matrixReveal(asciiArtElement, data, triggerTypingEffect);
