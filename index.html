@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Anushcka Joshi — Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=20261221e" />
+  <link rel="stylesheet" href="style.css?v=20261222a" />
 </head>
 <body>
   <!-- DESKTOP NAV -->
@@ -13,8 +13,7 @@
     <div>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#projects">Projects</a></li>
+        <li><a href="#work">Work</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -29,8 +28,7 @@
       </button>
       <ul class="menu-links" id="menu-links">
         <li><a href="#about">About</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#projects">Projects</a></li>
+        <li><a href="#work">Work</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -47,7 +45,7 @@
       <h1 class="title"></h1>
       <p class="section__text__p2"></p>
       <div class="btn-container">
-        <button class="btn btn-color-1" onclick="window.open('assets/Joshi_Resume2026.pdf')">
+        <button class="btn btn-color-1" onclick="window.open('assets/Joshi_Resume2027.pdf')">
           Download CV
         </button>
       </div>
@@ -105,193 +103,145 @@
     </div>
   </section>
 
-  <!-- RESEARCH & WORK -->
-  <section id="research">
-    <p class="section__text__p1">What I'm Working On</p>
-    <h1 class="title">Research &amp; Work</h1>
+  <!-- WORK -->
+  <section id="work">
+    <p class="section__text__p1">Research, Robotics &amp; Art</p>
+    <h1 class="title">Work</h1>
 
-    <div class="experience-grid">
 
-      <div class="details-container">
-        <h2 class="experience-sub-title">Low-Light SLAM for Drones</h2>
-        <p class="work-meta">M.S. Honors Thesis &middot; 2026&ndash;Present</p>
-        <p class="work-text">Drones that navigate with a camera lose track of where they are in the dark. I'm building a small image enhancer that keeps the details tracking depends on, instead of just making frames brighter.</p>
-        <div class="btn-container2">
-          <button class="btn btn-color-2" type="button" onclick="window.location.href='https://github.com/akkajoe/ThesisPSU_Joshi'">GitHub</button>
-        </div>
+    <div class="work-grid">
+      <div class="work-card work-card--featured" data-tags="research">
+          <!-- TODO: replace with a project image -->
+          <div class="work-media work-media--ph" aria-hidden="true"><pre>$ ./orb_slam3 --night
+  tracking... lost
+$ ./orb_slam3 --enhanced
+  tracking... ok_</pre></div>
+          <div class="work-body">
+            <h2 class="work-title">Low-Light SLAM for Drones</h2>
+            <p class="work-meta">M.S. Honors Thesis &middot; 2026&ndash;now</p>
+            <p class="work-text">Drones that navigate with a camera lose track of where they are in the dark. I'm building a small image enhancer that keeps the details tracking depends on, instead of just making frames brighter.</p>            <div class="btn-container2">
+              <button class="btn btn-color-2" type="button" onclick="window.location.href='https://github.com/akkajoe/ThesisPSU_Joshi'">GitHub</button>
+            </div>          </div>
       </div>
-
-      <div class="details-container">
-        <h2 class="experience-sub-title">Lighting in Impressionist Painting</h2>
-        <p class="work-meta">First author &middot; Computational Humanities Research, 2026</p>
-        <p class="work-text">Estimated where the light comes from in 1,394 paintings and compared lighting habits across 12 Impressionist artists.</p>
-        <div class="btn-container2">
-          <button class="btn btn-color-2" type="button" onclick="window.location.href='https://www.cambridge.org/core/journals/computational-humanities-research/article/quantifying-lighting-consistency-in-impressionist-painting/9B297BDC8BE0949D9AF29585609EF3A3'">Paper</button>
-          <button class="btn btn-color-2" type="button" onclick="window.location.href='https://akkajoe.github.io/lightVisualization/'">Interactive Site</button>
-        </div>
+      <div class="work-card" data-tags="research">
+          <!-- TODO: replace with a project image -->
+          <div class="work-media work-media--ph" aria-hidden="true"><pre>$ scan --tool end_mill
+  images: 300 / 300
+$ meshroom --auto
+  mesh: done_</pre></div>
+          <div class="work-body">
+            <h2 class="work-title">3D Scanning Rig for Seco Tools</h2>
+            <p class="work-meta">Capstone &middot; Lockheed Martin Best Project Award</p>
+            <p class="work-text">A turntable and 64MP camera rig that scans small carbide end mills and turns the photos into 3D models with no manual steps. I led the reconstruction side.</p>            <div class="btn-container2">
+              <button class="btn btn-color-2" type="button" onclick="window.location.href='https://sites.psu.edu/lfshowcasefa26/2026/12/09/automated-3d-scanning-and-digital-reconstruction-of-small-diameter-carbide-end-mills/'">Showcase</button>
+            </div>          </div>
       </div>
-
-      <div class="details-container">
-        <h2 class="experience-sub-title">DeliverC</h2>
-        <p class="work-meta">Co-author &middot; SIGCSE TS 2026</p>
-        <p class="work-text">A web game that teaches pointers and memory in C. I built the LLM response handling and the analytics behind it. Used by 500+ students.</p>
-        <div class="btn-container2">
-          <button class="btn btn-color-2" type="button" onclick="window.location.href='https://dl.acm.org/doi/10.1145/3770762.3772509'">Paper</button>
-        </div>
+      <div class="work-card" data-tags="research">
+          <!-- TODO: replace with a project image -->
+          <div class="work-media work-media--ph" aria-hidden="true"><pre>$ light_dir monet_*.jpg
+  paintings: 1394
+  artists:   12
+  light: estimating_</pre></div>
+          <div class="work-body">
+            <h2 class="work-title">Lighting in Impressionist Painting</h2>
+            <p class="work-meta">First author &middot; Computational Humanities Research, 2026</p>
+            <p class="work-text">Estimated where the light comes from in 1,394 paintings and compared lighting habits across 12 Impressionist artists.</p>            <div class="btn-container2">
+              <button class="btn btn-color-2" type="button" onclick="window.location.href='https://www.cambridge.org/core/journals/computational-humanities-research/article/quantifying-lighting-consistency-in-impressionist-painting/9B297BDC8BE0949D9AF29585609EF3A3'">Paper</button>
+              <button class="btn btn-color-2" type="button" onclick="window.location.href='https://akkajoe.github.io/lightVisualization/'">Interactive Site</button>
+            </div>          </div>
       </div>
-
-      <div class="details-container">
-        <h2 class="experience-sub-title">Robot Self-Docking</h2>
-        <p class="work-meta">Robotics and Autonomy Intern &middot; NewSpace Research and Technologies, 2026</p>
-        <p class="work-text">Built autonomous docking for an indoor robot using LiDAR and ROS 2: finding the dock, approaching, lining up and docking.</p>
+      <div class="work-card" data-tags="research">
+          <!-- NewSpace: no photos allowed, keep the terminal tile -->
+          <div class="work-media work-media--ph" aria-hidden="true"><pre>$ ros2 launch dock.launch.py
+  dock: detected
+  align: ok
+  status: docked_</pre></div>
+          <div class="work-body">
+            <h2 class="work-title">Robot Self-Docking</h2>
+            <p class="work-meta">Robotics and Autonomy Intern &middot; NewSpace, 2026</p>
+            <p class="work-text">Autonomous docking for an indoor robot using LiDAR and ROS 2: finding the dock, approaching, lining up and docking.</p>          </div>
       </div>
-
-      <div class="details-container">
-        <h2 class="experience-sub-title">3D Scanning Rig for Seco Tools</h2>
-        <p class="work-meta">Capstone &middot; Winner, Penn State Capstone Showcase</p>
-        <p class="work-text">Led the reconstruction side: turning turntable photos of cutting tools into clean 3D models with no manual steps.</p>
+      <div class="work-card" data-tags="research">
+          <!-- TODO: replace with a project image -->
+          <div class="work-media work-media--ph" aria-hidden="true"><pre>$ colmap mapper
+  poses: recovered
+$ ransac_plane
+  plane: fit
+  box: placed_</pre></div>
+          <div class="work-body">
+            <h2 class="work-title">Offline AR Viewer</h2>
+            <p class="work-meta">Computer Vision Honors Option &middot; 2026</p>
+            <p class="work-text">Recovered camera poses with COLMAP, fit the ground plane with RANSAC and projected a virtual 3D box into the images.</p>          </div>
       </div>
-
-      <div class="details-container">
-        <h2 class="experience-sub-title">CONTACT</h2>
-        <p class="work-meta">Installation game &middot; with Prof. Andrew Hieronymi</p>
-        <p class="work-text">Wrote the agent behavior for a microbiome simulation game shown at ACM C&amp;C 2026. Now evolving the agents with neural networks.</p>
+      <div class="work-card" data-tags="art">
+          <!-- TODO: replace with a project image -->
+          <div class="work-media work-media--ph" aria-hidden="true"><pre>$ ./contact
+  agents: spawning
+  behavior: evolving_</pre></div>
+          <div class="work-body">
+            <h2 class="work-title">CONTACT</h2>
+            <p class="work-meta">Installation game &middot; with Prof. Andrew Hieronymi</p>
+            <p class="work-text">Wrote the agent behavior for a microbiome simulation game shown at ACM C&amp;C 2026. Now evolving the agents with neural networks.</p>          </div>
       </div>
-
+      <div class="work-card" data-tags="art">
+          <div class="work-media SeasonsOfChange-container">
+            <img src="assets/lighsteps-img.png" alt="LightSteps" class="SeasonsOfChange-img" loading="lazy" />
+            <video class="SeasonsOfChange-video" muted loop playsinline preload="none"><source src="assets/lightsteps.mp4" type="video/mp4" /></video>
+          </div>
+          <div class="work-body">
+            <h2 class="work-title">LightSteps</h2>
+            <p class="work-meta">Interactive installation &middot; 2025</p>
+            <p class="work-text">An overhead Kinect tracks people crossing the floor, and a projector draws animated fractal footprints wherever they step.</p>            <div class="btn-container2">
+              <button class="btn btn-color-2" type="button" onclick="window.location.href='https://github.com/akkajoe/LightSteps2'">GitHub</button>
+            </div>          </div>
+      </div>
+      <div class="work-card" data-tags="research">
+          <div class="work-media SeasonsOfChange-container">
+            <img src="assets/DeliverCImg.png" alt="DeliverC" class="SeasonsOfChange-img" loading="lazy" />
+            <video class="SeasonsOfChange-video" muted loop playsinline preload="none"><source src="assets/web/DeliverCDemo-web.mp4" type="video/mp4" /></video>
+          </div>
+          <div class="work-body">
+            <h2 class="work-title">DeliverC</h2>
+            <p class="work-meta">Co-author &middot; SIGCSE TS 2026</p>
+            <p class="work-text">A web game that teaches pointers and memory in C. I built the LLM response handling and the analytics behind it. Used by 500+ students.</p>            <div class="btn-container2">
+              <button class="btn btn-color-2" type="button" onclick="window.location.href='https://dl.acm.org/doi/10.1145/3770762.3772509'">Paper</button>
+              <button class="btn btn-color-2" type="button" onclick="window.location.href='https://www.linkedin.com/feed/update/urn:li:activity:7322464796849713152/'">Demo Video</button>
+            </div>          </div>
+      </div>
+      <div class="work-card" data-tags="art">
+          <div class="work-media SeasonsOfChange-container">
+            <img src="assets/SeasonsOfChangeimg1.png" alt="Seasons of Change" class="SeasonsOfChange-img" loading="lazy" />
+            <video class="SeasonsOfChange-video" muted loop playsinline preload="none"><source src="assets/web/SeasonsOfChangePreview-web.mp4" type="video/mp4" /></video>
+          </div>
+          <div class="work-body">
+            <h2 class="work-title">Seasons of Change</h2>
+            <p class="work-meta">Interactive installation &middot; Processing</p>
+            <p class="work-text">A Kinect detects people moving and washes the video in seasonal colors as they move, built in Processing.</p>            <div class="btn-container2">
+              <button class="btn btn-color-2" type="button" onclick="window.location.href='https://github.com/akkajoe/seasons-of-change'">GitHub</button>
+              <button class="btn btn-color-2" type="button" onclick="openVideo('assets/web/SeasonsOfChangeInstallationVideo-web.mp4')">Installation Video</button>
+            </div>          </div>
+      </div>
+      <div class="work-card" data-tags="art">
+          <div class="work-media SeasonsOfChange-container">
+            <img src="assets/GreenSoundsimg.png" alt="Green Sounds" class="SeasonsOfChange-img" loading="lazy" />
+            <video class="SeasonsOfChange-video" muted loop playsinline preload="none"><source src="assets/web/GreenSoundsPreview-web.mp4" type="video/mp4" /></video>
+          </div>
+          <div class="work-body">
+            <h2 class="work-title">Green Sounds</h2>
+            <p class="work-meta">ART 211Y &middot; Interactive app</p>
+            <p class="work-text">An app for making music from plants: each plant has its own sound, and mixing them builds a soundscape with growing animations.</p>            <div class="btn-container2">
+              <button class="btn btn-color-2" type="button" onclick="window.location.href='https://github.com/akkajoe/green-sounds'">GitHub</button>
+              <button class="btn btn-color-2" type="button" onclick="openVideo('assets/web/GreenSounds-web.mp4')">Proof of Concept</button>
+            </div>          </div>
+      </div>
     </div>
-  </section>
 
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <p class="section__text__p1">Browse My Recent</p>
-    <h1 class="title">Projects</h1>
-    <div class="experience-details-container">
-
-      <div class="details-container color-container">
-        <div class="article-container">
-          <div class="SeasonsOfChange-container">
-            <img src="assets/lighsteps-img.png" alt="Peer to Peer Chat Thumbnail" class="SeasonsOfChange-img" />
-            <video class="SeasonsOfChange-video" muted loop autoplay playsinline preload="auto">
-              <source src="assets/lightsteps.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-        <h2 class="experience-sub-title project-title">LightSteps</h2>
-        <div class="btn-container2">
-          <button class="btn btn-color-2" type="button" onclick="window.location.href='https://github.com/akkajoe/LightSteps2'">GitHub</button>
-        </div>
-      </div>
-      
-      <div class="details-container color-container">
-        <div class="article-container">
-          <div class="SeasonsOfChange-container">
-            <img src="assets/DeliverCImg.png" alt="DeliverC Thumbnail" class="SeasonsOfChange-img" />
-            <video class="SeasonsOfChange-video" muted loop autoplay playsinline preload="auto">
-              <source src="assets/web/DeliverCDemo-web.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-        <h2 class="experience-sub-title project-title">DeliverC</h2>
-        <div class="btn-container2">
-          <button class="btn btn-color-2" type="button" onclick="window.location.href='https://www.linkedin.com/feed/update/urn:li:activity:7322464796849713152/'">Demo Video</button>
-        </div>
-      </div>
-
-      <div class="details-container color-container">
-        <div class="article-container">
-          <div class="SeasonsOfChange-container">
-            <img src="assets/SeasonsOfChangeimg1.png" alt="Seasons of Change Thumbnail" class="SeasonsOfChange-img" />
-            <video class="SeasonsOfChange-video" muted loop autoplay playsinline preload="auto">
-              <source src="assets/web/SeasonsOfChangePreview-web.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-        <h2 class="experience-sub-title project-title">Seasons of Change</h2>
-        <div class="btn-container2">
-          <button class="btn btn-color-2" type="button" onclick="window.location.href='https://github.com/akkajoe/seasons-of-change'">GitHub</button>
-          <button class="btn btn-color-2" type="button" onclick="openVideo('assets/web/SeasonsOfChangeInstallationVideo-web.mp4')">Installation Video</button>
-        </div>
-      </div>
-
-      <div class="details-container color-container">
-        <div class="article-container">
-          <div class="SeasonsOfChange-container">
-            <img src="assets/GreenSoundsimg.png" alt="Green Sounds Thumbnail" class="SeasonsOfChange-img" />
-            <video class="SeasonsOfChange-video" muted loop autoplay playsinline preload="auto">
-              <source src="assets/web/GreenSoundsPreview-web.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-        <h2 class="experience-sub-title project-title">Green Sounds</h2>
-        <div class="btn-container2">
-          <button class="btn btn-color-2" type="button" onclick="window.location.href='https://github.com/akkajoe/green-sounds'">GitHub</button>
-          <button class="btn btn-color-2" type="button" onclick="openVideo('assets/web/GreenSounds-web.mp4')">Proof of Concept</button>
-        </div>
-      </div>
-
-      <div class="details-container color-container">
-        <div class="article-container">
-          <div class="SeasonsOfChange-container">
-            <img src="assets/ChatSample.png" alt="Peer to Peer Chat Thumbnail" class="SeasonsOfChange-img" />
-            <video class="SeasonsOfChange-video" muted loop autoplay playsinline preload="auto">
-              <source src="assets/web/P2PChat-demoVideo---1735646874838-web.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-        <h2 class="experience-sub-title project-title">Peer to Peer Chat</h2>
-        <div class="btn-container2">
-          <button class="btn btn-color-2" type="button" onclick="window.location.href='https://github.com/akkajoe-Projects/P2P_Networking'">GitHub</button>
-          <button class="btn btn-color-2" type="button" onclick="openVideo('assets/web/P2PChat-demoVideo---1735646874838-web.mp4')">Video Demo</button>
-        </div>
-      </div>
-
-      <div class="details-container color-container">
-        <div class="article-container">
-          <div class="SeasonsOfChange-container">
-            <img src="assets/courseScheduler-img.png" alt="Course Scheduler Thumbnail" class="SeasonsOfChange-img" />
-            <video class="SeasonsOfChange-video" muted loop autoplay playsinline preload="auto">
-              <source src="assets/web/courseSchedulerDemo---1736088350136-web.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-        <h2 class="experience-sub-title project-title">Course Scheduler</h2>
-        <div class="btn-container2">
-          <button class="btn btn-color-2" type="button" onclick="window.location.href='https://github.com/akkajoe/course-scheduler'">GitHub</button>
-          <button class="btn btn-color-2" type="button" onclick="openVideo('assets/web/courseSchedulerDemo---1736088350136-web.mp4')">Demo Video</button>
-        </div>
-      </div>
-
-      <div class="details-container color-container">
-        <div class="article-container">
-          <div class="SeasonsOfChange-container">
-            <img src="assets/obj_tracking_img.png" alt="Object Tracking Thumbnail" class="SeasonsOfChange-img" />
-            <video class="SeasonsOfChange-video" muted loop autoplay playsinline preload="auto">
-              <source src="assets/web/obj-tracking-final-rec---1735620793600-web.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-        <h2 class="experience-sub-title project-title">Object Tracking</h2>
-        <div class="btn-container2">
-          <button class="btn btn-color-2" type="button" onclick="window.location.href='https://github.com/akkajoe-Projects/object-tracking'">GitHub</button>
-        </div>
-      </div>
-
-      <div class="details-container color-container">
-        <div class="article-container">
-          <div class="SeasonsOfChange-container">
-            <img src="assets/pop-img.png" alt="California Housing Prices Thumbnail" class="SeasonsOfChange-img" />
-            <video class="SeasonsOfChange-video" muted loop autoplay playsinline preload="auto">
-              <source src="assets/web/populationvid-web.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-        <h2 class="experience-sub-title project-title">California Housing Prices</h2>
-        <div class="btn-container2">
-          <button class="btn btn-color-2" type="button" onclick="window.location.href='https://github.com/akkajoe-Projects/CalforniaHousingPrices'">GitHub</button>
-        </div>
-      </div>
-
+    <div class="work-more">
+      <p class="work-more-label">$ ls older/</p>
+      <a href="https://github.com/akkajoe-Projects/object-tracking">object-tracking</a>
+      <a href="https://github.com/akkajoe-Projects/P2P_Networking">p2p-chat</a>
+      <a href="https://github.com/akkajoe/course-scheduler">course-scheduler</a>
+      <a href="https://github.com/akkajoe-Projects/CalforniaHousingPrices">california-housing</a>
     </div>
   </section>
 
@@ -316,6 +266,6 @@
     <p> Copyright &#169; 2026 Anushcka Joshi. All Rights Reserved</p>
   </footer>
 
-  <script src="script.js?v=20261221e"></script>
+  <script src="script.js?v=20261222a"></script>
 </body>
 </html>

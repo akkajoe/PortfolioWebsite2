@@ -315,6 +315,8 @@ function autoPlayPreviews() {
   vids.forEach(v => io.observe(v));
 }
 
+
+
 document.addEventListener('DOMContentLoaded', () => {
   // Mobile menu
   const btn = document.getElementById('hamburger-btn');
@@ -332,7 +334,7 @@ document.addEventListener('DOMContentLoaded', () => {
   safeHideHeroTextInitially();
 
   if (asciiArtElement) {
-    fetch('portrait.json?v=20261221e')
+    fetch('portrait.json?v=20261222a')
       .then(res => res.ok ? res.json() : Promise.reject('Failed to load portrait'))
       .then(data => {
         matrixReveal(asciiArtElement, data, triggerTypingEffect);
