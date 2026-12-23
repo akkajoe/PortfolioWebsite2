@@ -351,6 +351,7 @@ section:not(#profile) > .section__text__p1::before{ content:"> "; color:var(--ac
   .work-card--featured{ grid-column:1 / -1; flex-direction:row; }
   .work-card--featured .work-media{ flex:0 0 46%; aspect-ratio:auto; min-height:260px; border-bottom:none; border-right:1px solid rgba(0,255,65,.28); }
   .work-card--featured .work-media--ph pre{ font-size:1.9rem; }
+  .work-card--featured .SeasonsOfChange-img{ object-fit:contain; background:#000; }
   .work-card--featured .work-body{ justify-content:center; padding:2rem 2.25rem; }
   .work-card--featured .work-title{ font-size:2.6rem; }
   .work-card--featured .work-text{ flex:0; font-size:1.75rem; }
