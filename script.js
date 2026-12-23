@@ -213,19 +213,45 @@ async function triggerTypingEffect() {
   await typeLine(titleElement, "I'm Anushcka", SPEED.heroTitleSeconds, true);
   await pause(SPEED.pauseAfterTitle);
 
-  await typeLine(
-    sectionTextP2,
-    "Computer vision and robotics, Penn State",
-    SPEED.heroP2Seconds,
-    false,
-    true  // single-line typing width in ch
-  );
+  rotateRoles(sectionTextP2, [
+    "Software Developer",
+    "Computer Vision Scientist",
+    "Interactive Media Designer"
+  ]);
+}
 
-  await pause(SPEED.pauseBeforeButtons);
+function showHeroButtons() {
   const btnContainer = document.querySelector('#profile .btn-container');
   if (btnContainer) {
     btnContainer.style.visibility = 'visible';
     btnContainer.style.opacity = '1';
+  }
+}
+
+async function rotateRoles(el, roles) {
+  if (!el) return;
+  el.style.visibility = 'visible';
+  el.innerHTML = '<span></span>';
+  const span = el.firstElementChild;
+  span.style.maxWidth = 'none';
+  span.style.animation = 'cursor .8s step-end infinite alternate';
+  const blank = '\u200b';
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    span.textContent = roles[0];
+    showHeroButtons();
+    return;
+  }
+
+  let i = 0, first = true;
+  while (true) {
+    const r = roles[i];
+    for (let k = 1; k <= r.length; k++) { span.textContent = r.slice(0, k); await pause(55); }
+    if (first) { first = false; await pause(SPEED.pauseBeforeButtons); showHeroButtons(); }
+    await pause(1800);
+    for (let k = r.length - 1; k >= 0; k--) { span.textContent = r.slice(0, k) || blank; await pause(28); }
+    await pause(350);
+    i = (i + 1) % roles.length;
   }
 }
 
@@ -347,7 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
   safeHideHeroTextInitially();
 
   if (asciiArtElement) {
-    fetch('portrait.json?v=20261223c')
+    fetch('portrait.json?v=20261223d')
       .then(res => res.ok ? res.json() : Promise.reject('Failed to load portrait'))
       .then(data => {
         matrixReveal(asciiArtElement, data, triggerTypingEffect);
