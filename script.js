@@ -215,7 +215,7 @@ async function triggerTypingEffect() {
 
   rotateRoles(sectionTextP2, [
     "Software Developer",
-    "Computer Vision Scientist",
+    "Computer Vision Researcher",
     "Interactive Media Designer"
   ]);
 }
@@ -373,7 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
   safeHideHeroTextInitially();
 
   if (asciiArtElement) {
-    fetch('portrait.json?v=20261223d')
+    fetch('portrait.json?v=20261223e')
       .then(res => res.ok ? res.json() : Promise.reject('Failed to load portrait'))
       .then(data => {
         matrixReveal(asciiArtElement, data, triggerTypingEffect);
