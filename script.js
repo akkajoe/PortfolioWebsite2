@@ -319,6 +319,7 @@ function autoPlayPreviews() {
       const card = box.closest('.work-card') || box;
       card.addEventListener('mouseenter', () => start(box, v));
       card.addEventListener('mouseleave', () => stop(box, v));
+      box.addEventListener('click', () => start(box, v));
     } else if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => {
         if (e.isIntersecting) start(box, v); else stop(box, v);
@@ -346,7 +347,7 @@ document.addEventListener('DOMContentLoaded', () => {
   safeHideHeroTextInitially();
 
   if (asciiArtElement) {
-    fetch('portrait.json?v=20261223a')
+    fetch('portrait.json?v=20261223b')
       .then(res => res.ok ? res.json() : Promise.reject('Failed to load portrait'))
       .then(data => {
         matrixReveal(asciiArtElement, data, triggerTypingEffect);
